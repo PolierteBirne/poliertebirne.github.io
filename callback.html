@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anmeldung · PolierteBirne Clips</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+  <h1 id="titel">Anmeldung</h1>
+  <p id="text">Diese Seite empfängt die Antwort von TikTok nach der Anmeldung.</p>
+  <code id="code" hidden></code>
+  <button id="kopieren" hidden>Code kopieren</button>
+  <p class="meta" id="hinweis" hidden>Kopiere den Code und gib ihn im Clip-Werkzeug ein. Er ist nur wenige Minuten gültig und funktioniert nur einmal.</p>
+</main>
+<script>
+{
+  const q = new URLSearchParams(location.search);
+  const $ = id => document.getElementById(id);
+  const code = q.get("code"), fehler = q.get("error");
+  if (code) {
+    $("titel").textContent = "Fast geschafft!";
+    $("text").textContent = "TikTok hat die Anmeldung bestätigt. Das ist dein einmaliger Code:";
+    $("code").textContent = code;
+    $("code").hidden = $("kopieren").hidden = $("hinweis").hidden = false;
+    $("kopieren").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(code); $("kopieren").textContent = "Kopiert ✓"; }
+      catch { $("kopieren").textContent = "Bitte von Hand markieren und kopieren"; }
+    });
+  } else if (fehler) {
+    $("titel").textContent = "Anmeldung abgebrochen";
+    $("text").textContent = "TikTok meldet: " + fehler + " " + (q.get("error_description") || "");
+  }
+}
+</script>
+</body>
+</html>
